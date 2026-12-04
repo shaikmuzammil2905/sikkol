@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --sikkol-dark-green: #006B35;
+  --sikkol-green: #00843D;
+  --sikkol-gold: #FFD000;
+  --sikkol-black: #111111;
+  --sikkol-bg: #F7F9F7;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--sikkol-bg);
+  color: var(--sikkol-black);
+  font-family: "Inter", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+}
+
+.font-telugu {
+  font-family: "Noto Sans Telugu", "Inter", sans-serif;
+}
+
+/* Breaking news ticker animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars cleanly where horizontal swipe is intentional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
