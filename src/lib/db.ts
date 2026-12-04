@@ -1,21 +1,35 @@
-import { DatabaseSync } from "node:sqlite";
+import Database from "better-sqlite3";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DATA_DIR, "sikkol.db");
+function resolveDataDir(): string {
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), "sikkol-data");
+  }
+  const localDir = path.join(process.cwd(), "data");
+  try {
+    fs.mkdirSync(localDir, { recursive: true });
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    return path.join(os.tmpdir(), "sikkol-data");
+  }
+}
 
-let dbInstance: DatabaseSync | null = null;
+let dbInstance: Database.Database | null = null;
 let initialized = false;
 
-export function getDb(): DatabaseSync {
+export function getDb(): Database.Database {
   if (!dbInstance) {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    const dataDir = resolveDataDir();
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
     }
-    dbInstance = new DatabaseSync(DB_PATH);
-    dbInstance.exec("PRAGMA journal_mode = WAL;");
-    dbInstance.exec("PRAGMA foreign_keys = ON;");
+    const dbPath = path.join(dataDir, "sikkol.db");
+    dbInstance = new Database(dbPath);
+    dbInstance.pragma("journal_mode = WAL");
+    dbInstance.pragma("foreign_keys = ON");
   }
   return dbInstance;
 }

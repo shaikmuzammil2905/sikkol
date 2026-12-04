@@ -59,13 +59,23 @@ export async function POST(req: NextRequest) {
 
     const ext = path.extname(file.name) || (isVideo ? ".mp4" : ".webp");
     const safeName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext.toLowerCase()}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads", category);
-    fs.mkdirSync(uploadDir, { recursive: true });
-
     const buffer = Buffer.from(await file.arrayBuffer());
-    fs.writeFileSync(path.join(uploadDir, safeName), buffer);
 
-    const url = `/uploads/${category}/${safeName}`;
+    let url = "";
+    if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+      if (isVideo) {
+        return NextResponse.json(
+          { error: "Direct video file upload requires external object storage on serverless. Please use a YouTube URL." },
+          { status: 400 }
+        );
+      }
+      url = `data:${file.type};base64,${buffer.toString("base64")}`;
+    } else {
+      const uploadDir = path.join(process.cwd(), "public", "uploads", category);
+      fs.mkdirSync(uploadDir, { recursive: true });
+      fs.writeFileSync(path.join(uploadDir, safeName), buffer);
+      url = `/uploads/${category}/${safeName}`;
+    }
 
     ensureDatabaseReady();
     const db = getDb();

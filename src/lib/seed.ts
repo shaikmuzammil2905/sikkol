@@ -1,7 +1,7 @@
-import type { DatabaseSync } from "node:sqlite";
+import type Database from "better-sqlite3";
 import bcrypt from "bcryptjs";
 
-export function seedDatabase(db: DatabaseSync): void {
+export function seedDatabase(db: Database.Database): void {
   const roleCount = db.prepare("SELECT COUNT(*) as c FROM roles").get() as { c: number };
   if (roleCount.c > 0) return;
 
