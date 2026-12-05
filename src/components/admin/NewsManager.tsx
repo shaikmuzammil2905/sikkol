@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Plus, Edit, Trash2, Search, CheckCircle, EyeOff } from "lucide-react";
+import { Plus, Edit, Trash2, Search, CheckCircle, EyeOff, Sparkles, RefreshCw } from "lucide-react";
 import { MediaUploader } from "./MediaUploader";
 
 interface CategoryOption {
@@ -47,7 +47,36 @@ export function NewsManager({ isAdmin }: { isAdmin: boolean }) {
   const [editing, setEditing] = useState<Partial<ArticleRow> | null>(null);
   const [galleryText, setGalleryText] = useState("");
   const [saving, setSaving] = useState(false);
+  const [generatingImg, setGeneratingImg] = useState(false);
   const [msg, setMsg] = useState("");
+
+  const handleGenerateImage = async (regenerate = false) => {
+    if (!editing) return;
+    setGeneratingImg(true);
+    setMsg("");
+    try {
+      const res = await fetch("/api/generate-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: editing.title,
+          category_id: editing.category_id,
+          region: editing.region,
+          regenerate,
+        }),
+      });
+      const data = await res.json();
+      if (data.url) {
+        setEditing({ ...editing, featured_image: data.url });
+      } else if (data.error) {
+        setMsg(data.error);
+      }
+    } catch {
+      setMsg("Image generation failed. You can upload a custom image.");
+    } finally {
+      setGeneratingImg(false);
+    }
+  };
 
   const loadData = useCallback(async () => {
     const params = new URLSearchParams({ all: "1", limit: "50" });
@@ -285,12 +314,36 @@ export function NewsManager({ isAdmin }: { isAdmin: boolean }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <MediaUploader
-              label="Featured Image"
-              value={editing.featured_image || ""}
-              onChange={(url) => setEditing({ ...editing, featured_image: url })}
-              category="news"
-            />
+            <div className="space-y-2">
+              <MediaUploader
+                label="Featured Image (leave blank to auto-assign)"
+                value={editing.featured_image || ""}
+                onChange={(url) => setEditing({ ...editing, featured_image: url })}
+                category="news"
+              />
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={generatingImg}
+                  onClick={() => handleGenerateImage(false)}
+                  className="bg-[#FFD000] hover:bg-[#f2c600] text-[#111111] text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {generatingImg ? "Generating..." : "Generate AI Image"}
+                </button>
+                {editing.featured_image && (
+                  <button
+                    type="button"
+                    disabled={generatingImg}
+                    onClick={() => handleGenerateImage(true)}
+                    className="bg-gray-100 hover:bg-gray-200 text-[#111111] text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Regenerate Image
+                  </button>
+                )}
+              </div>
+            </div>
 
             <div className="space-y-3">
               <div>

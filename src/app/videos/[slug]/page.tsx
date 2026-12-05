@@ -4,6 +4,7 @@ import { Calendar, Eye, PlayCircle } from "lucide-react";
 import { getVideoBySlug, getVideos, getWebsiteSettings } from "@/lib/queries";
 import { extractYouTubeId, formatDateTime, formatViews } from "@/lib/utils";
 import { ShareButtons } from "@/components/ShareButtons";
+import { NewsImage } from "@/components/NewsImage";
 
 export const dynamic = "force-dynamic";
 
@@ -91,12 +92,13 @@ export default async function VideoDetailPage({
                   className="flex items-start gap-3 pb-3 border-b border-gray-100 last:border-0 last:pb-0 group"
                 >
                   <div className="relative w-24 h-14 rounded overflow-hidden shrink-0 bg-gray-900">
-                    <img
-                      src={v.thumbnail_url || "/images/news/video-interview.svg"}
+                    <NewsImage
+                      src={v.thumbnail_url}
                       alt={v.title}
+                      category="video"
                       className="w-full h-full object-cover"
                     />
-                    <PlayCircle className="w-5 h-5 text-white absolute inset-0 m-auto" />
+                    <PlayCircle className="w-5 h-5 text-white absolute inset-0 m-auto z-10" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-telugu text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#006B35] line-clamp-2">

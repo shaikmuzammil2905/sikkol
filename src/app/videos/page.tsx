@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Play, PlayCircle } from "lucide-react";
 import { getActiveCategories, getVideos } from "@/lib/queries";
 import { formatRelativeTime, formatViews } from "@/lib/utils";
+import { NewsImage } from "@/components/NewsImage";
 
 export const dynamic = "force-dynamic";
 
@@ -74,10 +75,10 @@ export default async function VideosPage({
               className="group bg-white rounded-xl border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-[#00843D] transition flex flex-col"
             >
               <div className="relative aspect-video bg-gray-900 overflow-hidden">
-                <img
-                  src={v.thumbnail_url || "/images/news/video-interview.svg"}
+                <NewsImage
+                  src={v.thumbnail_url}
                   alt={v.title}
-                  loading="lazy"
+                  category="video"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition flex items-center justify-center">

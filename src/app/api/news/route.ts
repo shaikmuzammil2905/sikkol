@@ -4,6 +4,7 @@ import { getDb } from "@/lib/db";
 import { ensureDatabaseReady } from "@/lib/schema";
 import { getSessionFromRequest, hasPermission } from "@/lib/auth";
 import { slugify } from "@/lib/utils";
+import { generateOrSelectArticleImage } from "@/lib/imageGen";
 
 const articleSchema = z.object({
   title: z.string().min(3),
@@ -142,6 +143,20 @@ export async function POST(req: NextRequest) {
     const reporterId = data.reporter_id ?? session.reporterId ?? null;
     const publishedAt = data.published_at || new Date().toISOString();
 
+    let featuredImage = data.featured_image?.trim() || "";
+    if (!featuredImage) {
+      const cat = db
+        .prepare("SELECT slug FROM categories WHERE id = ?")
+        .get(data.category_id) as { slug: string } | undefined;
+      const generated = await generateOrSelectArticleImage({
+        title: data.title,
+        categorySlug: cat?.slug || "politics",
+        region: data.region,
+        userId: session.userId,
+      });
+      featuredImage = generated.url;
+    }
+
     const res = db
       .prepare(
         `INSERT INTO news_articles
@@ -153,7 +168,7 @@ export async function POST(req: NextRequest) {
         finalSlug,
         data.summary,
         data.content,
-        data.featured_image,
+        featuredImage,
         data.video_url,
         data.category_id,
         data.region,

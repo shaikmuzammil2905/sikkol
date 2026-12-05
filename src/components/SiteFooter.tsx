@@ -186,11 +186,14 @@ export function SiteFooter({
         </div>
       </div>
 
-      {/* Bottom copyright bar */}
-      <div className="bg-[#004420] text-white/85 text-xs py-3 px-4 mb-14 md:mb-0">
+      {/* Bottom copyright bar - extra bottom padding on mobile so it clears fixed MobileBottomNav */}
+      <div
+        className="bg-[#004420] text-white/90 text-xs pt-3.5 px-4 md:pb-3.5"
+        style={{ paddingBottom: "calc(5.25rem + env(safe-area-inset-bottom))" }}
+      >
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <span>{settings.copyright_text}</span>
-          <span>{settings.footer_description}</span>
+          <span className="font-semibold">{settings.copyright_text}</span>
+          <span className="text-white/80">{settings.footer_description}</span>
         </div>
       </div>
     </footer>

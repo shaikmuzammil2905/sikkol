@@ -241,5 +241,38 @@ export function ensureDatabaseReady(): void {
   `);
 
   seedDatabase(db);
+
+  // Idempotent migration: upgrade legacy placeholder .svg paths to AI-generated .jpg photos
+  const jpgReplacements = [
+    ["coastal-srikakulam.svg", "coastal-srikakulam.jpg"],
+    ["ap-politics.svg", "ap-politics.jpg"],
+    ["weather-rain.svg", "weather-rain.jpg"],
+    ["fishermen-srikakulam.svg", "fishermen-srikakulam.jpg"],
+    ["roads-infra.svg", "roads-infra.jpg"],
+    ["tech-ai.svg", "tech-ai.jpg"],
+    ["parliament-india.svg", "parliament-india.jpg"],
+    ["isro-launch.svg", "isro-launch.jpg"],
+    ["cricket-sports.svg", "cricket-sports.jpg"],
+    ["crime-police.svg", "crime-police.jpg"],
+    ["advertise-banner.svg", "advertise-banner.jpg"],
+  ];
+  for (const [oldName, newName] of jpgReplacements) {
+    db.prepare("UPDATE news_articles SET featured_image = REPLACE(featured_image, ?, ?) WHERE featured_image LIKE ?").run(
+      oldName,
+      newName,
+      `%${oldName}%`
+    );
+    db.prepare("UPDATE videos SET thumbnail_url = REPLACE(thumbnail_url, ?, ?) WHERE thumbnail_url LIKE ?").run(
+      oldName,
+      newName,
+      `%${oldName}%`
+    );
+    db.prepare("UPDATE advertisements SET image_url = REPLACE(image_url, ?, ?) WHERE image_url LIKE ?").run(
+      oldName,
+      newName,
+      `%${oldName}%`
+    );
+  }
+
   markDbInitialized();
 }

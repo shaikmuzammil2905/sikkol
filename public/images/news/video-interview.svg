@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#006B35"/>
-      <stop offset="100%" stop-color="#111111"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#g)"/>
-  <circle cx="700" cy="90" r="140" fill="rgba(255,255,255,0.08)"/>
-  <circle cx="120" cy="380" r="180" fill="rgba(255,208,0,0.12)"/>
-  <rect x="40" y="40" width="210" height="42" rx="21" fill="#FFD000"/>
-  <text x="145" y="67" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="#111111">UNCUT Exclusive</text>
-  <text x="400" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#FFFFFF">Special Studio Interview</text>
-  <text x="400" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="#FFD000">SIKKOL EXPRESS / UNCUT</text>
+  <defs><linearGradient id="studio" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#004d25"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#studio)"/>
+  <circle cx="400" cy="210" r="150" fill="#00843D" opacity="0.22"/>
+  <rect x="260" y="155" width="220" height="135" rx="16" fill="#1e293b" stroke="#FFD000" stroke-width="4"/>
+  <polygon points="480,190 560,150 560,295 480,255" fill="#334155" stroke="#FFD000" stroke-width="3"/>
+  <circle cx="370" cy="222" r="42" fill="#0f172a" stroke="#00843D" stroke-width="5"/>
+  <circle cx="370" cy="222" r="20" fill="#38bdf8" opacity="0.7"/>
 </svg>

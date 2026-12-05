@@ -24,6 +24,7 @@ import { BreakingTicker } from "@/components/BreakingTicker";
 import { FeaturedSlider } from "@/components/FeaturedSlider";
 import { VideoSection } from "@/components/VideoSection";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { NewsImage } from "@/components/NewsImage";
 
 export const dynamic = "force-dynamic";
 
@@ -59,14 +60,15 @@ function RegionColumn({
 
       {/* Lead Article */}
       <Link href={`/news/${lead.slug}`} className="group relative block aspect-[16/10] bg-gray-900 overflow-hidden">
-        <img
-          src={lead.featured_image || "/images/news/coastal-srikakulam.svg"}
+        <NewsImage
+          src={lead.featured_image}
           alt={lead.title}
-          loading="lazy"
+          category={lead.category_slug}
+          region={lead.region}
           className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-3">
+        <div className="absolute bottom-0 left-0 right-0 p-3 z-10">
           <h3 className="font-telugu text-sm sm:text-base font-bold text-white leading-snug line-clamp-2">
             {lead.title}
           </h3>
@@ -81,12 +83,15 @@ function RegionColumn({
             href={`/news/${item.slug}`}
             className="flex items-start gap-3 p-3 hover:bg-[#F7F9F7] transition group"
           >
-            <img
-              src={item.featured_image || "/images/news/ap-politics.svg"}
-              alt={item.title}
-              loading="lazy"
-              className="w-20 h-14 rounded-md object-cover shrink-0 bg-gray-100"
-            />
+            <div className="w-20 h-14 rounded-md overflow-hidden shrink-0 bg-gray-100">
+              <NewsImage
+                src={item.featured_image}
+                alt={item.title}
+                category={item.category_slug}
+                region={item.region}
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="min-w-0 flex-1">
               <h4 className="font-telugu text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#006B35] line-clamp-2 leading-snug">
                 {item.title}
@@ -158,12 +163,15 @@ export default function HomePage() {
                 href={`/news/${item.slug}`}
                 className="flex items-start gap-3 p-3 hover:bg-[#F7F9F7] transition group"
               >
-                <img
-                  src={item.featured_image || "/images/news/ap-politics.svg"}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-24 h-16 rounded-md object-cover shrink-0 bg-gray-100"
-                />
+                <div className="w-24 h-16 rounded-md overflow-hidden shrink-0 bg-gray-100">
+                  <NewsImage
+                    src={item.featured_image}
+                    alt={item.title}
+                    category={item.category_slug}
+                    region={item.region}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-telugu text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#006B35] line-clamp-2 leading-snug">
                     {item.title}

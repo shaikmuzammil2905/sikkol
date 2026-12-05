@@ -13,6 +13,7 @@ import { extractYouTubeId, formatDateTime, formatViews } from "@/lib/utils";
 import { ShareButtons } from "@/components/ShareButtons";
 import { ArticleViewTracker } from "@/components/ArticleViewTracker";
 import { NewsCard } from "@/components/NewsCard";
+import { NewsImage } from "@/components/NewsImage";
 
 export const dynamic = "force-dynamic";
 
@@ -128,15 +129,16 @@ export default async function ArticleDetailPage({
           </div>
 
           {/* Featured Image */}
-          {article.featured_image && (
-            <div className="rounded-xl overflow-hidden bg-gray-100 border border-gray-100">
-              <img
-                src={article.featured_image}
-                alt={article.title}
-                className="w-full max-h-[460px] object-cover"
-              />
-            </div>
-          )}
+          <div className="rounded-xl overflow-hidden bg-gray-100 border border-gray-100 aspect-[16/9]">
+            <NewsImage
+              src={article.featured_image}
+              alt={article.title}
+              category={article.category_slug}
+              region={article.region}
+              loading="eager"
+              className="w-full h-full object-cover"
+            />
+          </div>
 
           {/* Embedded Video if available */}
           {ytId && (
@@ -214,12 +216,15 @@ export default async function ArticleDetailPage({
                   href={`/news/${item.slug}`}
                   className="flex items-start gap-3 pb-3 border-b border-gray-100 last:border-0 last:pb-0 group"
                 >
-                  <img
-                    src={item.featured_image || "/images/news/ap-politics.svg"}
-                    alt={item.title}
-                    loading="lazy"
-                    className="w-20 h-14 rounded object-cover shrink-0"
-                  />
+                  <div className="w-20 h-14 rounded overflow-hidden shrink-0 bg-gray-100">
+                    <NewsImage
+                      src={item.featured_image}
+                      alt={item.title}
+                      category={item.category_slug}
+                      region={item.region}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div className="min-w-0">
                     <h3 className="font-telugu text-xs sm:text-sm font-bold text-[#111111] group-hover:text-[#006B35] line-clamp-2">
                       {item.title}

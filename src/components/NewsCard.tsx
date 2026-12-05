@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock, Eye, User } from "lucide-react";
 import type { ArticleRecord } from "@/lib/queries";
 import { formatRelativeTime, formatViews } from "@/lib/utils";
+import { NewsImage } from "./NewsImage";
 
 export function NewsCard({ article }: { article: ArticleRecord }) {
   return (
@@ -9,14 +10,15 @@ export function NewsCard({ article }: { article: ArticleRecord }) {
       href={`/news/${article.slug}`}
       className="group bg-white rounded-xl border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-[#00843D] transition flex flex-row sm:flex-col"
     >
-      <div className="w-32 sm:w-full sm:aspect-[16/10] shrink-0 bg-gray-100 overflow-hidden relative">
-        <img
-          src={article.featured_image || "/images/news/coastal-srikakulam.svg"}
+      <div className="w-32 sm:w-full h-24 sm:h-auto sm:aspect-[16/10] shrink-0 bg-gray-100 overflow-hidden relative">
+        <NewsImage
+          src={article.featured_image}
           alt={article.title}
-          loading="lazy"
+          category={article.category_slug}
+          region={article.region}
           className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
         />
-        <span className="hidden sm:inline-block absolute top-2.5 left-2.5 bg-[#006B35] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">
+        <span className="hidden sm:inline-block absolute top-2.5 left-2.5 bg-[#006B35] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow z-10">
           {article.category_name}
         </span>
       </div>

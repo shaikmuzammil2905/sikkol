@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Play, ChevronLeft, ChevronRight, ArrowRight, PlayCircle } from "lucide-react";
 import type { VideoRecord } from "@/lib/queries";
 import { formatRelativeTime, formatViews } from "@/lib/utils";
+import { NewsImage } from "./NewsImage";
 
 export function VideoSection({ videos }: { videos: VideoRecord[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -58,10 +59,10 @@ export function VideoSection({ videos }: { videos: VideoRecord[] }) {
               className="group md:w-[270px] shrink-0 flex flex-col bg-white rounded-lg overflow-hidden border border-gray-100 hover:border-[#00843D] transition"
             >
               <div className="relative aspect-video bg-gray-900 overflow-hidden">
-                <img
-                  src={v.thumbnail_url || "/images/news/video-interview.svg"}
+                <NewsImage
+                  src={v.thumbnail_url}
                   alt={v.title}
-                  loading="lazy"
+                  category="video"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition flex items-center justify-center">
